@@ -1,0 +1,42 @@
+$engine: 3
+$minFxVersion: 27417
+$onesync: on
+name: pocus_framework
+version: 0.0.1
+author: Pocus Software
+description: The official recipe for pocus_framework.
+
+tasks:
+  ## prepare recipe
+  - action: download_github
+    src: https://github.com/PocusSoftware/txAdminRecipe
+    ref: main
+    dest: ./tmp/pocus
+
+  - action: move_path
+    src: ./tmp/pocus/server.cfg
+    dest: ./server.cfg
+
+  - action: move_path
+    src: ./tmp/pocus/logo.png
+    dest: ./logo.png
+
+  - action: connect_database
+
+  ## oxmysql
+  - action: download_file
+    url: https://github.com/communityox/oxmysql/releases/latest/download/oxmysql.zip
+    path: ./tmp/oxmysql.zip
+  - action: unzip
+    src: ./tmp/oxmysql.zip
+    dest: ./resources/[ox]
+
+  ## pma-voice
+  - action: download_github
+    src: https://github.com/AvarianKnight/pma-voice
+    ref: main
+    dest: ./resources/pma-voice
+
+  ## cleanup
+  - action: remove_path
+    path: ./tmp
