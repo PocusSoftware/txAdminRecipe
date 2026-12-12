@@ -1,0 +1,60 @@
+$engine: 3
+$minFxVersion: 27417
+$onesync: on
+name: Pocus Framework Minimal
+version: 1.0.0
+author: Pocus Software
+description: Only the Pocus Framework core, for servers that bring their own addons.
+
+tasks:
+  - action: download_github
+    src: PocusSoftware/framework
+    ref: main
+    dest: ./resources/[pocus]/pocus_framework
+
+  - action: remove_path
+    path: ./resources/[pocus]/pocus_framework/.github
+
+  - action: remove_path
+    path: ./resources/[pocus]/pocus_framework/addons
+
+  - action: ensure_dir
+    path: ./resources/[pocus]/pocus_framework/addons
+
+  - action: write_file
+    file: ./server.cfg
+    data: |
+      sv_hostname "{{serverName}}"
+      sets sv_projectName "{{serverName}}"
+      sets sv_projectDesc "{{recipeDescription}}"
+      sets tags "pocus"
+      sv_licenseKey "{{svLicense}}"
+      sv_maxclients {{maxClients}}
+      {{serverEndpoints}}
+
+      sv_filterRequestControl 4
+      set sv_stateBagStrictMode true
+      set net_tcpConnLimit 16
+      sv_enableNetworkedSounds false
+      setr mumble_allowExternalConnections false
+      sv_enableNetworkedPhoneExplosions false
+      sv_enableNetworkedScriptEntityStates true
+      set sv_entityLockdown "full"
+      set server_authority true
+      set sv_kick_players_cnl 0
+      sv_forceIndirectListing true
+      set onesync_population false
+      onesync_distanceCullVehicles true
+      sv_scriptHookAllowed 0
+      set sv_enforceSteamAuth true
+      set resources_useSystemChat false
+
+      setr pocus:locale "en"
+
+      ensure pocus_framework
+
+      add_ace group.admin command allow
+
+  - action: replace_string
+    mode: all_vars
+    file: ./server.cfg
