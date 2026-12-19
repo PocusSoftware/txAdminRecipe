@@ -9,7 +9,7 @@ description: Only the Pocus Framework core, for servers that bring their own add
 tasks:
   - action: download_github
     src: PocusSoftware/framework
-    ref: "c868e26983af871ea3abaf0d951091002025c4f2"
+    ref: "32cca15ea35efc780bf1b20f75f0bbecfb0913be"
     dest: ./resources/[pocus]/pocus_framework
 
   - action: remove_path

@@ -9,7 +9,7 @@ description: Pocus Framework with 22 addons, Modern UI and a ready server.cfg.
 tasks:
   - action: download_github
     src: PocusSoftware/framework
-    ref: "c868e26983af871ea3abaf0d951091002025c4f2"
+    ref: "32cca15ea35efc780bf1b20f75f0bbecfb0913be"
     dest: ./resources/[pocus]/pocus_framework
 
   - action: remove_path
@@ -30,7 +30,7 @@ tasks:
 
   - action: download_github
     src: PocusSoftware/addon-crews
-    ref: "46a9288cb7919546f065c65019207f0c65001a3a"
+    ref: "b4e47622f58583ec9e3cbec615751bb123cc1031"
     dest: ./resources/[pocus]/pocus_framework/addons/crews
 
   - action: download_github
@@ -55,7 +55,7 @@ tasks:
 
   - action: download_github
     src: PocusSoftware/addon-friends
-    ref: "4530d8fecf7754d469ae9c7c4711dd7e59dde6e6"
+    ref: "cb93eba6af273381ea6352e585e0c50728048b15"
     dest: ./resources/[pocus]/pocus_framework/addons/friends
 
   - action: download_github
@@ -80,7 +80,7 @@ tasks:
 
   - action: download_github
     src: PocusSoftware/addon-menu-weaponshop
-    ref: "e1be05a61c69110f1ef237b6189f9d88d31eb4e1"
+    ref: "f2ceb3a924f88144e8cb1fddea2c57cf55f7ca0b"
     dest: ./resources/[pocus]/pocus_framework/addons/menu_weaponshop
 
   - action: download_github
@@ -115,7 +115,7 @@ tasks:
 
   - action: download_github
     src: PocusSoftware/addon-ui-modern
-    ref: "743e19ca7e9f1322366a36996d3836e2dd1acacd"
+    ref: "c91189800f7ab06f6e1b5e163faa9887c7d7da9e"
     dest: ./resources/[pocus]/pocus_framework/addons/ui_modern
 
   - action: download_github
@@ -125,7 +125,7 @@ tasks:
 
   - action: download_github
     src: PocusSoftware/addon-zombies
-    ref: "28594ef7f9611513e9ec3e1fc9dc35ab509c8321"
+    ref: "f5f9d879c0782d8ce459f6ad4ada31d94376fff0"
     dest: ./resources/[pocus]/pocus_framework/addons/zombies
 
   - action: move_path
