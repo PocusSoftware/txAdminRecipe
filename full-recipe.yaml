@@ -9,7 +9,7 @@ description: Pocus Framework with 22 addons, Modern UI and a ready server.cfg.
 tasks:
   - action: download_github
     src: PocusSoftware/framework
-    ref: "6d9e3892a541d34070c57babf123fe1c31220891"
+    ref: "c868e26983af871ea3abaf0d951091002025c4f2"
     dest: ./resources/[pocus]/pocus_framework
 
   - action: remove_path
