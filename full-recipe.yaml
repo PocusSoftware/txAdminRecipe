@@ -1,19 +1,154 @@
 $engine: 3
 $minFxVersion: 27417
-$onesync: on
+$onesync: "on"
 name: Pocus Framework
-version: 1.0.0
+version: 1.1.0
 author: Pocus Software
-description: Pocus Framework with every bundled addon and a ready server.cfg.
+description: Pocus Framework with 22 addons, Modern UI and a ready server.cfg.
 
 tasks:
   - action: download_github
     src: PocusSoftware/framework
-    ref: main
+    ref: "619616a0a86e403edea1caef9cc37209a0126102"
     dest: ./resources/[pocus]/pocus_framework
 
   - action: remove_path
     path: ./resources/[pocus]/pocus_framework/.github
+
+  - action: ensure_dir
+    path: ./resources/[pocus]/pocus_framework/addons
+
+  - action: download_github
+    src: PocusSoftware/addon-carfootball
+    ref: "df5cc6441381fc3f99133e7681299fbed7dda0cf"
+    dest: ./resources/[pocus]/pocus_framework/addons/carfootball
+
+  - action: download_github
+    src: PocusSoftware/addon-crewfight
+    ref: "005141d56809af04eb6345737f4b01cc5daeaf12"
+    dest: ./resources/[pocus]/pocus_framework/addons/crewfight
+
+  - action: download_github
+    src: PocusSoftware/addon-crews
+    ref: "46a9288cb7919546f065c65019207f0c65001a3a"
+    dest: ./resources/[pocus]/pocus_framework/addons/crews
+
+  - action: download_github
+    src: PocusSoftware/addon-doubles
+    ref: "241e1872a6adc42bcae225f1ccc4f72ad210b5c8"
+    dest: ./resources/[pocus]/pocus_framework/addons/doubles
+
+  - action: download_github
+    src: PocusSoftware/addon-duel
+    ref: "808e9a31cfa3fd1df0e92434c18810fdc6a8056b"
+    dest: ./resources/[pocus]/pocus_framework/addons/duel
+
+  - action: download_github
+    src: PocusSoftware/addon-economy
+    ref: "0f88912772f67a375cc3831fc75bbbcc9c4b3d46"
+    dest: ./resources/[pocus]/pocus_framework/addons/economy
+
+  - action: download_github
+    src: PocusSoftware/addon-ffa
+    ref: "ddda2be01aff89891841959c8645844cd5e74fd5"
+    dest: ./resources/[pocus]/pocus_framework/addons/ffa
+
+  - action: download_github
+    src: PocusSoftware/addon-friends
+    ref: "4530d8fecf7754d469ae9c7c4711dd7e59dde6e6"
+    dest: ./resources/[pocus]/pocus_framework/addons/friends
+
+  - action: download_github
+    src: PocusSoftware/addon-gungame
+    ref: "25992be01085387cd3ecce8c859685af8c8b98ea"
+    dest: ./resources/[pocus]/pocus_framework/addons/gungame
+
+  - action: download_github
+    src: PocusSoftware/addon-menu-clothing
+    ref: "2290af239378df6d1cd97a037dd6d24803dc66dd"
+    dest: ./resources/[pocus]/pocus_framework/addons/menu_clothing
+
+  - action: download_github
+    src: PocusSoftware/addon-menu-gamemodes
+    ref: "b9146b87b4ef16cae9d877451f8d3fedee02614d"
+    dest: ./resources/[pocus]/pocus_framework/addons/menu_gamemodes
+
+  - action: download_github
+    src: PocusSoftware/addon-menu-settings
+    ref: "dd705ad7d699599b817d5f2a3e3920036c39727e"
+    dest: ./resources/[pocus]/pocus_framework/addons/menu_settings
+
+  - action: download_github
+    src: PocusSoftware/addon-menu-weaponshop
+    ref: "e1be05a61c69110f1ef237b6189f9d88d31eb4e1"
+    dest: ./resources/[pocus]/pocus_framework/addons/menu_weaponshop
+
+  - action: download_github
+    src: PocusSoftware/addon-music
+    ref: "6118db3d1e67bf7d924395428f666a81f2f2e415"
+    dest: ./resources/[pocus]/pocus_framework/addons/music
+
+  - action: download_github
+    src: PocusSoftware/addon-playernames
+    ref: "eb9813f06ca4d75302c325a61c506412215e6e15"
+    dest: ./resources/[pocus]/pocus_framework/addons/playernames
+
+  - action: download_github
+    src: PocusSoftware/addon-prophunt
+    ref: "5bf3150c9cdad7a23d7f76dd786214036479de33"
+    dest: ./resources/[pocus]/pocus_framework/addons/prophunt
+
+  - action: download_github
+    src: PocusSoftware/addon-quickactions
+    ref: "e0abccb3d61b8bbed9fe156d2cf07498f1a3d42c"
+    dest: ./resources/[pocus]/pocus_framework/addons/quickactions
+
+  - action: download_github
+    src: PocusSoftware/addon-sumo
+    ref: "7ecd302f99dd2999e24611759400b5aa309c57ae"
+    dest: ./resources/[pocus]/pocus_framework/addons/sumo
+
+  - action: download_github
+    src: PocusSoftware/addon-tron
+    ref: "4bcab572429306a180428af50ae6be98045d6a9e"
+    dest: ./resources/[pocus]/pocus_framework/addons/tron
+
+  - action: download_github
+    src: PocusSoftware/addon-ui-modern
+    ref: "bf0f2016ee3551995ceba56ad32c37ccd606524f"
+    dest: ./resources/[pocus]/pocus_framework/addons/ui_modern
+
+  - action: download_github
+    src: PocusSoftware/addon-weaponshop
+    ref: "4f04ff82b8fc858846e70e675475d02ed62f8130"
+    dest: ./resources/[pocus]/pocus_framework/addons/weaponshop
+
+  - action: download_github
+    src: PocusSoftware/addon-zombies
+    ref: "165600a5d10812bf72a196d3efb6dc58f833a248"
+    dest: ./resources/[pocus]/pocus_framework/addons/zombies
+
+  - action: move_path
+    src: ./resources/[pocus]/pocus_framework/addons/carfootball/stream_enhanced
+    dest: ./resources/[pocus]/pocus_framework/stream_enhanced/carfootball
+
+  - action: replace_string
+    file: ./resources/[pocus]/pocus_framework/fxmanifest.lua
+    mode: literal
+    search: 'files \{'
+    replace: |-
+      ui_page 'addons/ui_modern/dist/index.html'
+
+      files {
+          'addons/ui_modern/dist/*',
+
+  - action: replace_string
+    file: ./resources/[pocus]/pocus_framework/fxmanifest.lua
+    mode: literal
+    search: '(?=-- END generated audio mounts)'
+    replace: |
+      data_file 'AUDIO_WAVEPACK' 'addons/prophunt/audio/dlc_pocusph'
+      data_file 'AUDIO_SOUNDDATA' 'addons/prophunt/audio/pocusph_sounds.dat'
 
   - action: write_file
     file: ./server.cfg
@@ -45,6 +180,7 @@ tasks:
 
       setr pocus:locale "en"
 
+      setr pocus:ui "modern"
       ensure pocus_framework
 
       add_ace group.admin command allow

@@ -1,0 +1,11 @@
+name: Check recipes
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  recipes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun check.mjs

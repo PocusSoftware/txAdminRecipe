@@ -1,22 +1,19 @@
 $engine: 3
 $minFxVersion: 27417
-$onesync: on
+$onesync: "on"
 name: Pocus Framework Minimal
-version: 1.0.0
+version: 1.1.0
 author: Pocus Software
 description: Only the Pocus Framework core, for servers that bring their own addons.
 
 tasks:
   - action: download_github
     src: PocusSoftware/framework
-    ref: main
+    ref: "619616a0a86e403edea1caef9cc37209a0126102"
     dest: ./resources/[pocus]/pocus_framework
 
   - action: remove_path
     path: ./resources/[pocus]/pocus_framework/.github
-
-  - action: remove_path
-    path: ./resources/[pocus]/pocus_framework/addons
 
   - action: ensure_dir
     path: ./resources/[pocus]/pocus_framework/addons
