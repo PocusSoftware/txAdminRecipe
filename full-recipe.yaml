@@ -9,7 +9,7 @@ description: Pocus Framework with 22 addons, Modern UI and a ready server.cfg.
 tasks:
   - action: download_github
     src: PocusSoftware/framework
-    ref: "619616a0a86e403edea1caef9cc37209a0126102"
+    ref: "dfc33628bfd09b38edcbf90bd62b312867a6b6e3"
     dest: ./resources/[pocus]/pocus_framework
 
   - action: remove_path
@@ -125,7 +125,7 @@ tasks:
 
   - action: download_github
     src: PocusSoftware/addon-zombies
-    ref: "165600a5d10812bf72a196d3efb6dc58f833a248"
+    ref: "28594ef7f9611513e9ec3e1fc9dc35ab509c8321"
     dest: ./resources/[pocus]/pocus_framework/addons/zombies
 
   - action: move_path
