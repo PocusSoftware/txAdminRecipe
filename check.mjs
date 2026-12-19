@@ -47,12 +47,14 @@ function check(mode, base) {
     serverEndpoints: 'endpoint_add_tcp "0.0.0.0:30120"\nendpoint_add_udp "0.0.0.0:30120"',
     maxClients: 48,
   };
+  assert.equal(recipe.tasks[0].action, "download_github");
   assert.equal(recipe.tasks[0].src, "PocusSoftware/framework");
   for (const t of recipe.tasks) {
     switch (t.action) {
       case "download_github": {
         assert(expected.has(t.src) && !seen.has(t.src), "Unexpected or repeated source " + t.src);
         assert.equal(t.dest, expected.get(t.src));
+        assert.equal(typeof t.ref, "string");
         assert.match(t.ref, /^[a-f0-9]{40}$/);
         assert.equal(t.subpath, undefined);
         seen.add(t.src);
@@ -72,6 +74,11 @@ function check(mode, base) {
           t.src,
         );
         assert.doesNotMatch(git("ls-tree", "-r", t.ref).toString(), /^(120000|160000) /m);
+        assert.equal(git("cat-file", "-t", t.ref).toString().trim(), "commit", t.src);
+        const files = git("ls-tree", "-r", "--name-only", "-z", t.ref).toString().split("\0");
+        for (const file of files) {
+          assert(!/(^|\/)tests?_[^/]+$/.test(file) && file !== "tools/workspace.lua", t.src + " includes local file " + file);
+        }
         const dest = join(base, t.dest);
         mkdirSync(dest, { recursive: true });
         execFileSync("tar", ["-xf", "-", "-C", dest], { input: git("archive", t.ref) });
@@ -160,11 +167,6 @@ function check(mode, base) {
     assert.equal(text.includes("'addons/prophunt/audio/pocusph_sounds.dat'"), full);
     assert.equal(text.includes("AUDIO_SOUNDDATA"), full);
     if (full) {
-      const fixtures = JSON.parse(read(join(resource, "tools/test_addons.json")));
-      for (const [name, ref] of Object.entries(fixtures)) {
-        const task = recipe.tasks.find((t) => t.action === "download_github" && t.dest === root + "/addons/" + name);
-        assert.equal(task?.ref, ref, "CI and Full recipe differ for " + name);
-      }
       const dist = join(resource, "addons/ui_modern/dist");
       for (const file of ["index.html", "ui.js", "hud.js", "ui.css", "mono.woff2", "text.woff2"])
         assert(existsSync(join(dist, file)), file);
@@ -177,9 +179,13 @@ function check(mode, base) {
       );
     }
   }
+  return recipe.tasks[0].ref;
+}
+
+function report(mode) {
   console.log(
     mode,
-    seen.size,
+    mode === "full" ? addons.length + 1 : 1,
     "pinned repositories",
     workspace ? "installation verified" : "structure verified",
   );
@@ -187,15 +193,18 @@ function check(mode, base) {
 
 const temp = mkdtempSync(join(tmpdir(), "pocus-recipes-"));
 try {
+  const refs = new Set();
   for (const mode of ["full", "minimal"]) {
     const base = join(temp, mode);
     mkdirSync(base);
-    check(mode, base);
+    refs.add(check(mode, base));
   }
+  assert.equal(refs.size, 1, "Full and Minimal must pin the same framework commit");
   if (output) {
     mkdirSync(output);
     for (const mode of ["full", "minimal"]) renameSync(join(temp, mode), join(output, mode));
   }
+  for (const mode of ["full", "minimal"]) report(mode);
 } finally {
   rmSync(temp, { recursive: true, force: true });
 }
