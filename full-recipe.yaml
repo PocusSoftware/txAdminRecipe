@@ -9,7 +9,7 @@ description: Pocus Framework with 22 addons, Modern UI and a ready server.cfg.
 tasks:
   - action: download_github
     src: PocusSoftware/framework
-    ref: "dfc33628bfd09b38edcbf90bd62b312867a6b6e3"
+    ref: "e4711ee93b0a4f4dc4452dfaf02e04a9efaba5a3"
     dest: ./resources/[pocus]/pocus_framework
 
   - action: remove_path
@@ -20,7 +20,7 @@ tasks:
 
   - action: download_github
     src: PocusSoftware/addon-carfootball
-    ref: "df5cc6441381fc3f99133e7681299fbed7dda0cf"
+    ref: "df3fce25284bb8fea3b58b3fd5bd7bbeb49a78b5"
     dest: ./resources/[pocus]/pocus_framework/addons/carfootball
 
   - action: download_github
@@ -105,7 +105,7 @@ tasks:
 
   - action: download_github
     src: PocusSoftware/addon-sumo
-    ref: "7ecd302f99dd2999e24611759400b5aa309c57ae"
+    ref: "41a6347a2eed2df8c0e5c15f4f2be942f92b09cb"
     dest: ./resources/[pocus]/pocus_framework/addons/sumo
 
   - action: download_github
@@ -115,7 +115,7 @@ tasks:
 
   - action: download_github
     src: PocusSoftware/addon-ui-modern
-    ref: "bf0f2016ee3551995ceba56ad32c37ccd606524f"
+    ref: "743e19ca7e9f1322366a36996d3836e2dd1acacd"
     dest: ./resources/[pocus]/pocus_framework/addons/ui_modern
 
   - action: download_github
