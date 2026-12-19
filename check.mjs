@@ -160,8 +160,13 @@ function check(mode, base) {
     assert.equal(text.includes("'addons/prophunt/audio/pocusph_sounds.dat'"), full);
     assert.equal(text.includes("AUDIO_SOUNDDATA"), full);
     if (full) {
+      const fixtures = JSON.parse(read(join(resource, "tools/test_addons.json")));
+      for (const [name, ref] of Object.entries(fixtures)) {
+        const task = recipe.tasks.find((t) => t.action === "download_github" && t.dest === root + "/addons/" + name);
+        assert.equal(task?.ref, ref, "CI and Full recipe differ for " + name);
+      }
       const dist = join(resource, "addons/ui_modern/dist");
-      for (const file of ["index.html", "ui.js", "ui.css", "mono.woff2", "text.woff2"])
+      for (const file of ["index.html", "ui.js", "hud.js", "ui.css", "mono.woff2", "text.woff2"])
         assert(existsSync(join(dist, file)), file);
       assert(existsSync(join(resource, "stream_enhanced/carfootball/pocus_carfootball.ytyp")));
       assert(existsSync(join(resource, "addons/prophunt/audio/pocusph_sounds.dat54.rel")));

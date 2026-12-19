@@ -9,7 +9,7 @@ description: Pocus Framework with 22 addons, Modern UI and a ready server.cfg.
 tasks:
   - action: download_github
     src: PocusSoftware/framework
-    ref: "e4711ee93b0a4f4dc4452dfaf02e04a9efaba5a3"
+    ref: "a975ed0ad70b2bc3efa76d31ccf2942f121c8859"
     dest: ./resources/[pocus]/pocus_framework
 
   - action: remove_path
@@ -120,7 +120,7 @@ tasks:
 
   - action: download_github
     src: PocusSoftware/addon-weaponshop
-    ref: "4f04ff82b8fc858846e70e675475d02ed62f8130"
+    ref: "28b3161eac4bbfbcc73b4f41af0ca4b1bb2e2aa5"
     dest: ./resources/[pocus]/pocus_framework/addons/weaponshop
 
   - action: download_github
